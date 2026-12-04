@@ -1,0 +1,263 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  siteMode?: 'minimal' | 'full';
+  headerSurface?: 'paper' | 'white';
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  siteMode = 'minimal',
+  headerSurface = 'paper',
+} = Astro.props;
+
+const siteUrl = 'https://rodrigogarelik.com';
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Favicon geométrico sin monograma «RG» (se actualiza con la opción que apruebes) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Precarga de fuentes oficiales con font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <!-- HEADER GLOBAL (Sin logo ni monograma «RG») -->
+  <header class:list={['site-header', `surface-${headerSurface}`]}>
+    <div class="container header-inner">
+      <a class="brand-name" href="/" aria-label="Rodrigo Garelik, inicio">
+        Rodrigo Garelik
+      </a>
+
+      {siteMode === 'full' && (
+        <nav class="main-nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/ensayos">Ideas y Ensayos</a></li>
+            <li><a href="/libros">Libros y Recursos</a></li>
+            <li><a href="/formacion">Formación</a></li>
+            <li><a href="/conferencias">Conferencias y Prensa</a></li>
+            <li><a href="/sobre-mi">Sobre Rodrigo</a></li>
+          </ul>
+          <a class="btn-primary nav-cta" href="/carta">Carta quincenal</a>
+        </nav>
+      )}
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <slot />
+  </main>
+
+  <!-- FOOTER GLOBAL CON FRANJA REGULATORIA PERMANENTE -->
+  <footer class="site-footer surface-white">
+    <div class="container">
+      {siteMode === 'full' ? (
+        <div class="footer-grid">
+          <div class="footer-col">
+            <p class="brand-name">Rodrigo Garelik</p>
+            <p class="body-s footer-desc">
+              Investigación, educación y criterio aplicado a la toma de decisiones financieras.
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="eyebrow">Navegación</p>
+            <ul class="footer-links">
+              <li><a href="/">Inicio</a></li>
+              <li><a href="/ensayos">Ideas y Ensayos</a></li>
+              <li><a href="/libros">Libros y Recursos</a></li>
+              <li><a href="/checklist">Checklist de evaluación</a></li>
+              <li><a href="/formacion">Formación</a></li>
+              <li><a href="/conferencias">Conferencias y Prensa</a></li>
+              <li><a href="/sobre-mi">Sobre Rodrigo</a></li>
+              <li><a href="/carta">Carta quincenal</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="eyebrow">Ecosistema y legal</p>
+            <ul class="footer-links">
+              <li><a href="https://garelikacademy.com" target="_blank" rel="noopener noreferrer">Garelik Academy</a></li>
+              <li><a href="/aviso-legal">Aviso legal</a></li>
+              <li><a href="/privacidad">Política de privacidad</a></li>
+              <li><a href="/contacto">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+      ) : (
+        <div class="footer-minimal">
+          <p class="brand-name">Rodrigo Garelik</p>
+          <p class="body-s footer-desc">
+            Desarrollar criterio para tomar mejores decisiones financieras.
+          </p>
+          <ul class="footer-inline-links">
+            <li><a href="/checklist">Checklist</a></li>
+            <li><a href="/aviso-legal">Aviso legal</a></li>
+            <li><a href="/privacidad">Política de privacidad</a></li>
+          </ul>
+        </div>
+      )}
+
+      <div class="regulatory-bar">
+        <p class="caption">
+          Todo el contenido publicado en este sitio tiene fines estrictamente educativos, informativos y de investigación. No constituye asesoramiento financiero personalizado, recomendación de compra o venta de activos ni oferta pública de inversión.
+        </p>
+        <p class="caption copyright">© 2026 Rodrigo Garelik.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-cloud);
+    padding-block: var(--space-16);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    color: var(--color-navy);
+    text-decoration: none;
+    letter-spacing: var(--ls-heading);
+  }
+
+  .main-nav {
+    display: none;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: var(--space-24);
+  }
+
+  .nav-list a {
+    font-size: var(--text-body-s);
+    font-weight: 500;
+    color: var(--color-graphite);
+    text-decoration: none;
+  }
+
+  .nav-list a:hover {
+    color: var(--color-navy);
+  }
+
+  .nav-cta {
+    padding: var(--space-8) var(--space-16);
+    font-size: var(--text-body-s);
+  }
+
+  @media (min-width: 1024px) {
+    .main-nav { display: flex; }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--color-cloud);
+    padding-top: var(--space-64);
+    padding-bottom: var(--space-32);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+    margin-bottom: var(--space-48);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .footer-desc {
+    color: var(--color-slate);
+    margin-top: var(--space-8);
+    max-width: 36ch;
+  }
+
+  .footer-links {
+    list-style: none;
+    margin-top: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .footer-links a,
+  .footer-inline-links a {
+    font-size: var(--text-body-s);
+    color: var(--color-slate);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover,
+  .footer-inline-links a:hover {
+    color: var(--color-navy);
+    text-decoration: underline;
+  }
+
+  .footer-minimal {
+    margin-bottom: var(--space-32);
+  }
+
+  .footer-inline-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-24);
+    margin-top: var(--space-16);
+  }
+
+  .regulatory-bar {
+    border-top: 1px solid var(--color-cloud);
+    padding-top: var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .copyright {
+    color: var(--color-graphite);
+  }
+</style>

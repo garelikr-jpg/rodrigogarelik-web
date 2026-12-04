@@ -1,0 +1,563 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Checklist para evaluar un broker | Rodrigo Garelik"
+  description="Una herramienta estructurada y reutilizable para revisar los criterios fundamentales antes de confiar capital a una plataforma."
+  canonicalPath="/checklist"
+  siteMode="minimal"
+  headerSurface="paper"
+>
+  <!-- 01 / ENTRADA Y ACCESO -->
+  <section class="checklist-hero surface-paper" aria-labelledby="page-title">
+    <div class="container">
+      <div class="grid-system hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Recurso complementario de <em>Trading en Latinoamérica</em></p>
+          <h1 id="page-title" class="display-l">Checklist para evaluar un broker</h1>
+          <p class="body-l hero-intro">
+            Una herramienta estructurada para revisar los criterios fundamentales antes de confiar capital a una plataforma.
+          </p>
+          <div class="principle-box">
+            <p class="font-serif principle-text">
+              <span class="principle-label">Principio 01 —</span> Evaluar antes de confiar.
+            </p>
+          </div>
+        </div>
+
+        <aside class="form-card surface-white" aria-label="Formulario de acceso a la checklist">
+          <p class="eyebrow card-index">01 / ACCESO</p>
+
+          <!-- Estado inicial: Formulario -->
+          <div id="form-state">
+            <h2 class="form-title">Recibe el documento</h2>
+            <p class="body-s form-copy">
+              Ingresa tus datos para acceder al PDF y volver a utilizarlo cada vez que evalúes un broker o exchange.
+            </p>
+
+            <form id="checklist-form" class="access-form" novalidate>
+              <div class="input-group">
+                <label for="name">Nombre</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="email">Correo electrónico</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="tu@correo.com"
+                  required
+                />
+              </div>
+
+              <label class="consent-checkbox">
+                <input id="consent" name="consent" type="checkbox" required />
+                <span>
+                  Comprendo el <a href="/aviso-legal" target="_blank" rel="noopener noreferrer">Aviso Legal</a>,
+                  acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>
+                  y deseo recibir este recurso junto con comunicaciones sobre educación financiera. Puedes darte de baja cuando lo decidas.
+                </span>
+              </label>
+
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" id="submit-btn" class="btn-primary submit-btn">
+                Recibir la checklist <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <p class="caption privacy-note">
+              La transparencia opera en ambas direcciones. Tus datos están protegidos.
+            </p>
+          </div>
+
+          <!-- Estado posterior al envío: Confirmación y descarga inmediata -->
+          <div id="confirmation-state" class="confirmation-state" hidden tabindex="-1">
+            <p class="status-badge">Acceso habilitado</p>
+            <h2 class="form-title">Tu checklist está lista.</h2>
+            <p class="body-s form-copy">
+              Puedes descargarla ahora y volver a utilizarla cada vez que evalúes un broker, exchange o propuesta de inversión.
+            </p>
+            <a
+              class="btn-primary submit-btn"
+              href="/downloads/checklist-evaluar-brokers-rodrigo-garelik.pdf"
+              download="checklist-evaluar-brokers-rodrigo-garelik.pdf"
+            >
+              Descargar checklist (PDF) <span aria-hidden="true">↓</span>
+            </a>
+            <p class="caption privacy-note">
+              Guarda el archivo en tu dispositivo para revisar periódicamente cada plataforma cada 3 a 6 meses.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / EL PROBLEMA Y LOS 6 BLOQUES -->
+  <section class="problem-section surface-white" aria-labelledby="why-title">
+    <!-- Red estructural de nodos con anomalía en Risk Red (sin interferir con la lectura) -->
+    <div class="visual-grid-background" aria-hidden="true">
+      <div class="node-grid">
+        <span class="node"></span><span class="node"></span><span class="node"></span>
+        <span class="node"></span><span class="node risk-node"></span><span class="node"></span>
+        <span class="node"></span><span class="node"></span><span class="node"></span>
+      </div>
+    </div>
+
+    <div class="container problem-inner">
+      <div class="section-header prose">
+        <p class="eyebrow">02 / EL PROBLEMA</p>
+        <h2 id="why-title">La apariencia de seriedad no es suficiente.</h2>
+        <p class="body-l problem-intro">
+          La confianza no debe basarse en la publicidad de una plataforma, en rendimientos prometidos ni en recomendaciones de terceros. Antes de comprometer capital, conviene aplicar un filtro verificable.
+        </p>
+      </div>
+
+      <div class="criteria-grid" aria-label="Bloques de evaluación incluidos en la checklist">
+        <article class="criterion-card">
+          <span class="caption criterion-number">01</span>
+          <h3 class="criterion-name">Entidad y regulación</h3>
+        </article>
+        <article class="criterion-card">
+          <span class="caption criterion-number">02</span>
+          <h3 class="criterion-name">Propuesta de inversión</h3>
+        </article>
+        <article class="criterion-card">
+          <span class="caption criterion-number">03</span>
+          <h3 class="criterion-name">Discurso comercial</h3>
+        </article>
+        <article class="criterion-card risk-highlight">
+          <span class="caption criterion-number risk-label">04 · Punto crítico</span>
+          <h3 class="criterion-name">Transferencia de fondos</h3>
+        </article>
+        <article class="criterion-card">
+          <span class="caption criterion-number">05</span>
+          <h3 class="criterion-name">Información y servicio</h3>
+        </article>
+        <article class="criterion-card">
+          <span class="caption criterion-number">06</span>
+          <h3 class="criterion-name">Referencias externas</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / ARQUITECTURA DE CRITERIO -->
+  <section class="logic-section surface-mist" aria-label="Arquitectura de criterio">
+    <div class="container">
+      <p class="eyebrow logic-eyebrow">03 / ARQUITECTURA DE CRITERIO</p>
+      <ol class="logic-flow">
+        <li class="logic-step">
+          <span class="caption">01</span>
+          <span class="step-label">Información</span>
+        </li>
+        <li class="logic-step">
+          <span class="caption">02</span>
+          <span class="step-label">Comprensión</span>
+        </li>
+        <li class="logic-step">
+          <span class="caption">03</span>
+          <span class="step-label">Criterio</span>
+        </li>
+        <li class="logic-step">
+          <span class="caption">04</span>
+          <span class="step-label">Decisión</span>
+        </li>
+        <li class="logic-step">
+          <span class="caption">05</span>
+          <span class="step-label">Aprendizaje</span>
+        </li>
+      </ol>
+      <p class="body-s logic-note">
+        Esta herramienta no decide por ti. Proporciona una estructura para evaluar con rigor antes de operar.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('checklist-form') as HTMLFormElement | null;
+  const formState = document.getElementById('form-state');
+  const confirmationState = document.getElementById('confirmation-state');
+  const errorBox = document.getElementById('form-error');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+  const ENDPOINT_URL = '/api/suscribir';
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!formState || !confirmationState || !errorBox || !submitBtn) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const consent = formData.get('consent') === 'on';
+
+    if (!name || !email || !email.includes('@')) {
+      errorBox.textContent = 'Ingresa tu nombre y un correo electrónico válido para acceder al documento.';
+      errorBox.hidden = false;
+      return;
+    }
+
+    if (!consent) {
+      errorBox.textContent = 'Debes aceptar el Aviso Legal y la Política de Privacidad para continuar.';
+      errorBox.hidden = false;
+      return;
+    }
+
+    errorBox.hidden = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Procesando acceso…';
+
+    try {
+      const res = await fetch(ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: name,
+          name,
+          email,
+          source: 'book-checklist-qr',
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.message || 'Error en el registro');
+      }
+
+      formState.hidden = true;
+      confirmationState.hidden = false;
+      confirmationState.focus();
+    } catch (err) {
+      errorBox.textContent =
+        err instanceof Error && err.message !== 'Error en el registro'
+          ? err.message
+          : 'No fue posible completar el envío en este momento. Intenta nuevamente en unos segundos.';
+      errorBox.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Recibir la checklist <span aria-hidden="true">→</span>';
+    }
+  });
+</script>
+
+<style>
+  /* HERO */
+  .checklist-hero {
+    padding-block: var(--space-48) var(--space-64);
+  }
+
+  .hero-grid {
+    align-items: start;
+  }
+
+  .hero-copy {
+    grid-column: span 4;
+  }
+
+  .hero-copy h1 {
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-24);
+  }
+
+  .hero-intro {
+    max-width: 52ch;
+    color: var(--color-graphite);
+  }
+
+  .principle-box {
+    margin-top: var(--space-32);
+    padding-left: var(--space-16);
+    border-left: 2px solid var(--color-info);
+  }
+
+  .principle-text {
+    font-size: var(--text-h3);
+    line-height: var(--lh-subhead);
+    color: var(--color-navy);
+  }
+
+  .principle-label {
+    color: var(--color-info);
+  }
+
+  .form-card {
+    grid-column: span 4;
+    padding: var(--space-32) var(--space-24);
+    border: 1px solid var(--color-cloud);
+  }
+
+  @media (min-width: 768px) {
+    .hero-copy { grid-column: span 8; }
+    .form-card { grid-column: span 8; padding: var(--space-32); }
+  }
+
+  @media (min-width: 1024px) {
+    .checklist-hero { padding-block: var(--space-64) var(--space-96); }
+    .hero-copy { grid-column: 1 / span 7; padding-right: var(--space-32); }
+    .form-card { grid-column: 8 / span 5; }
+  }
+
+  .card-index {
+    margin-bottom: var(--space-16);
+  }
+
+  .form-title {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-8);
+  }
+
+  .form-copy {
+    color: var(--color-slate);
+    margin-bottom: var(--space-24);
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-16);
+  }
+
+  .input-group label {
+    font-size: var(--text-body-s);
+    font-weight: 600;
+    color: var(--color-graphite);
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 0.75rem var(--space-16);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    color: var(--color-graphite);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-slate);
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--color-navy);
+    background-color: var(--color-white);
+  }
+
+  .consent-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-16);
+    margin-block: var(--space-24);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    color: var(--color-graphite);
+    cursor: pointer;
+  }
+
+  .consent-checkbox input {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--color-navy);
+  }
+
+  .form-error {
+    margin-bottom: var(--space-16);
+    padding: var(--space-8) var(--space-16);
+    font-size: var(--text-body-s);
+    color: var(--color-risk);
+    border-left: 2px solid var(--color-risk);
+    background-color: rgba(163, 58, 58, 0.05);
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .privacy-note {
+    margin-top: var(--space-16);
+    text-align: center;
+  }
+
+  .status-badge {
+    display: inline-block;
+    margin-bottom: var(--space-16);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+  }
+
+  /* 02 / EL PROBLEMA */
+  .problem-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-64);
+    border-top: 1px solid var(--color-cloud);
+  }
+
+  @media (min-width: 1024px) {
+    .problem-section { padding-block: var(--space-96); }
+  }
+
+  .problem-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .visual-grid-background {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    opacity: 0.55;
+  }
+
+  @media (min-width: 1024px) {
+    .visual-grid-background { width: 58%; }
+  }
+
+  .node-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-64);
+    padding: var(--space-48);
+    height: 100%;
+    background-image:
+      linear-gradient(rgba(107, 114, 128, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(107, 114, 128, 0.14) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: right top;
+  }
+
+  .node {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(11, 42, 74, 0.22);
+  }
+
+  .risk-node {
+    background-color: var(--color-risk);
+    transform: scale(1.4);
+    box-shadow: 0 0 0 6px rgba(163, 58, 58, 0.14);
+  }
+
+  .section-header h2 {
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-16);
+  }
+
+  .problem-intro {
+    margin-bottom: var(--space-48);
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+
+  @media (min-width: 768px) {
+    .criteria-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-24);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .criteria-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .criterion-card {
+    background-color: var(--color-white);
+    padding: var(--space-24);
+    border: 1px solid var(--color-cloud);
+    border-top: 2px solid var(--color-navy);
+  }
+
+  .criterion-number {
+    display: block;
+    margin-bottom: var(--space-8);
+    font-weight: 600;
+  }
+
+  .criterion-name {
+    font-size: var(--text-h4);
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  .risk-highlight {
+    border-top: 2px solid var(--color-risk);
+  }
+
+  .risk-label {
+    color: var(--color-risk);
+  }
+
+  /* 03 / ARQUITECTURA DE CRITERIO */
+  .logic-section {
+    padding-block: var(--space-64);
+    border-top: 1px solid var(--color-cloud);
+  }
+
+  .logic-eyebrow {
+    margin-bottom: var(--space-32);
+  }
+
+  .logic-flow {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+    margin-bottom: var(--space-32);
+  }
+
+  @media (min-width: 1024px) {
+    .logic-flow {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-24);
+    }
+  }
+
+  .logic-step {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--color-cloud);
+  }
+
+  .step-label {
+    font-size: var(--text-body-l);
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+
+  .logic-note {
+    color: var(--color-slate);
+    max-width: var(--measure-editorial);
+  }
+</style>

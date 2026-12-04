@@ -1,0 +1,92 @@
+/* ==========================================================================
+   GARELIK IDENTITY SYSTEM — TOKENS OFICIALES (rodrigogarelik.com)
+   Referencias: Manual Maestro v3.2 (Cap. 4) | BRF / RG / WEB / 001 (Cap. 06)
+   ========================================================================== */
+
+:root {
+  /* 1. PALETA DE COLOR OFICIAL */
+  --color-navy: #0B2A4A;       /* Identidad, continuidad y CTA primario */
+  --color-white: #FFFFFF;      /* Fondo digital neutral */
+  --color-graphite: #1F2933;   /* Texto principal y estructura */
+  --color-mist: #F5F7FA;       /* Superficie técnica suave */
+  --color-cloud: #ECEFF3;      /* Separación secundaria / bordes finos */
+  --color-slate: #6B7280;      /* Metadata, etiquetas y contexto */
+  --color-paper: #F7F5F0;      /* Fondo editorial y humano */
+
+  /* Gold: 0 % como referencia inicial en rodrigogarelik.com.
+     Reservado solo ante hito verificable; prohibido en CTAs o decoración. */
+  --color-gold: #C9A24D;
+
+  /* Colores funcionales (solo con significado semántico real) */
+  --color-info: #2F5D8A;
+  --color-success: #1F6B4F;
+  --color-warning: #8A651A;
+  --color-risk: #A33A3A;
+
+  /* 2. FAMILIAS TIPOGRÁFICAS (Prohibida una tercera familia) */
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  /* 3. ESCALA TIPOGRÁFICA DIGITAL — MOBILE FIRST (base 16px) */
+  --text-display-xl: 2.5rem;    /* 40px -> 64px desktop */
+  --text-display-l: 2.25rem;    /* 36px -> 48px desktop */
+  --text-h1: 2rem;              /* 32px -> 40px desktop */
+  --text-h2: 1.75rem;           /* 28px -> 32px desktop */
+  --text-h3: 1.375rem;          /* 22px -> 24px desktop */
+  --text-h4: 1.125rem;          /* 18px -> 20px desktop */
+  --text-body-l: 1.125rem;      /* 18px */
+  --text-body: 1rem;            /* 16px */
+  --text-body-s: 0.875rem;      /* 14px */
+  --text-caption: 0.75rem;      /* 12px */
+
+  /* Interlineados oficiales */
+  --lh-display: 1.08;
+  --lh-heading: 1.16;
+  --lh-subhead: 1.25;
+  --lh-body-digital: 1.60;
+  --lh-body-editorial: 1.55;
+  --lh-caption: 1.40;
+
+  /* Tracking orientativo */
+  --ls-heading: -0.015em;
+  --ls-body: 0.005em;
+  --ls-label: 0.08em;
+  --ls-meta: 0.03em;
+
+  /* 4. ESCALA DE ESPACIADO OFICIAL (4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 px) */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+
+  /* 5. GRID Y MEDIDAS DE LECTURA */
+  --container-max: 1280px;
+  --gutter-mobile: 24px;        /* Preferencia 24px en 4 columnas mobile */
+  --gutter-desktop: 7vw;        /* Margen lateral 6 a 8 % en 12 columnas */
+  --measure-editorial: 64ch;    /* Rango óptimo 60–68 caracteres por línea */
+  --grid-gap: var(--space-24);
+
+  /* 6. MOTION (El movimiento revela estructura) */
+  --dur-micro: 160ms;           /* 120–200ms */
+  --dur-state: 220ms;           /* 180–280ms */
+  --dur-entry: 320ms;           /* 250–400ms */
+  --dur-reveal: 450ms;          /* 350–600ms */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reasignación de escala tipográfica para Desktop */
+@media (min-width: 1024px) {
+  :root {
+    --text-display-xl: 4rem;      /* 64px */
+    --text-display-l: 3rem;       /* 48px */
+    --text-h1: 2.5rem;            /* 40px */
+    --text-h2: 2rem;              /* 32px */
+    --text-h3: 1.5rem;            /* 24px */
+    --text-h4: 1.25rem;           /* 20px */
+  }
+}

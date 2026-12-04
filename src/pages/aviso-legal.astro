@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Aviso legal y responsabilidad | Rodrigo Garelik"
+  description="Alcance educativo, límites de responsabilidad e independencia intelectual del contenido publicado en rodrigogarelik.com."
+  canonicalPath="/aviso-legal"
+  siteMode="minimal"
+  headerSurface="paper"
+>
+  <article class="legal-page surface-paper">
+    <div class="container">
+      <div class="prose">
+        <p class="eyebrow">DOCUMENTACIÓN LEGAL · RODRIGO GARELIK</p>
+        <h1 class="legal-title">Aviso legal y responsabilidad</h1>
+        <p class="caption legal-meta">Última actualización: noviembre de 2026</p>
+
+        <h2>1. Propósito educativo e informativo</h2>
+        <p>
+          Todo el contenido publicado en <strong>rodrigogarelik.com</strong> —incluyendo ensayos, investigaciones, recursos descargables, herramientas de evaluación, libros y comunicaciones asociadas a la marca personal de Rodrigo Garelik— tiene fines estrictamente educativos, analíticos e informativos.
+        </p>
+
+        <h2>2. Ausencia de asesoramiento financiero y oferta pública</h2>
+        <p>
+          Rodrigo Garelik no brinda asesoramiento financiero personalizado a través de este sitio, ni emite recomendaciones de compra, venta o tenencia de instrumentos financieros, carteras modelo personalizadas o señales operativas. Ninguna publicación constituye una oferta pública de inversión ni una invitación a operar en un mercado o activo determinado.
+        </p>
+
+        <h2>3. Independencia frente a intermediarios y no gestión de capital</h2>
+        <p>
+          Este sitio no ofrece servicios de administración discrecional de carteras, gestión de cuentas de terceros (como cuentas PAMM o fondos administrados) ni captación de fondos. Asimismo, Rodrigo Garelik no mantiene acuerdos comerciales de promoción ni enlaces de referido (IB / CPA) con brokers o plataformas evaluadas en sus contenidos o herramientas.
+        </p>
+
+        <h2>4. Uso de herramientas y marcos de análisis</h2>
+        <p>
+          Las metodologías, marcos conceptuales y listas de verificación disponibles en este dominio están diseñados para ayudar a estructurar el análisis propio y desarrollar criterio financiero. Superar los controles de una herramienta o lista de verificación no garantiza la legitimidad, solvencia ni seguridad operativa de ninguna entidad, broker o exchange.
+        </p>
+
+        <h2>5. Asunción de riesgo y limitación de responsabilidad</h2>
+        <p>
+          Operar o invertir en los mercados financieros conlleva un alto nivel de riesgo y puede resultar en la pérdida parcial o total del capital comprometido. Rodrigo Garelik no asume responsabilidad civil, patrimonial ni legal por decisiones económicas, pérdidas o daños derivados del uso directo o indirecto de la información publicada en este sitio.
+        </p>
+        <p>
+          Toda decisión financiera es responsabilidad exclusiva de quien la ejecuta. Evalúa siempre tu situación particular, tu horizonte temporal y tu tolerancia al riesgo, y consulta con un profesional debidamente habilitado en tu jurisdicción antes de comprometer capital.
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-block: var(--space-48) var(--space-96);
+  }
+
+  .legal-title {
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-8);
+  }
+
+  .legal-meta {
+    padding-bottom: var(--space-24);
+    border-bottom: 1px solid var(--color-cloud);
+    margin-bottom: var(--space-32);
+  }
+</style>
