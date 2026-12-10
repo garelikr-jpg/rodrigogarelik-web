@@ -17,6 +17,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const apiKey = import.meta.env.BREVO_API_KEY;
     const listId = Number(import.meta.env.BREVO_LIST_ID || 3);
+    const senderEmail = import.meta.env.BREVO_SENDER_EMAIL || 'garelikr@gmail.com';
 
     if (!apiKey) {
       return new Response(
@@ -52,8 +53,11 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    // 2. Forzar el alta explícita en la lista para disparar el reingreso si el lector ya existía
-    await fetch(`https://api.brevo.com/v3/contacts/lists/${listId}/contacts/add`, {
+    // 2. Enviar el correo transaccional directamente en cada solicitud
+    const saludo = nombre ? `Hola ${nombre},` : 'Hola,';
+    const pdfUrl = 'https://rodrigogarelik.com/downloads/checklist-evaluar-brokers-rodrigo-garelik.pdf';
+
+    const sendEmailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
         accept: 'application/json',
@@ -61,9 +65,41 @@ export const POST: APIRoute = async ({ request }) => {
         'api-key': apiKey,
       },
       body: JSON.stringify({
-        emails: [email],
+        sender: {
+          name: 'Rodrigo Garelik',
+          email: senderEmail,
+        },
+        to: [{ email, ...(nombre ? { name: nombre } : {}) }],
+        subject: 'Tu Checklist para evaluar un broker — Rodrigo Garelik',
+        htmlContent: `
+          <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.6; max-width: 600px; margin: 0 auto;">
+            <p>${saludo}</p>
+            <p>Gracias por descargar el <strong>Checklist para evaluar un broker</strong> de <em>Trading en Latinoamérica</em>.</p>
+            <p>Podés acceder y descargar el documento en PDF desde el siguiente enlace:</p>
+            <p style="margin: 24px 0;">
+              <a href="${pdfUrl}" style="background-color: #111827; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                Descargar Checklist (PDF)
+              </a>
+            </p>
+            <p style="font-size: 14px; color: #4b5563;">
+              Recordá siempre aplicar una adecuada <strong>gestión del riesgo</strong> antes de operar en cualquier plataforma.
+            </p>
+            <p>Un saludo,<br><strong>Rodrigo Garelik</strong><br><a href="https://rodrigogarelik.com" style="color: #2563eb;">rodrigogarelik.com</a></p>
+          </div>
+        `,
       }),
     });
+
+    if (!sendEmailRes.ok) {
+      const emailError = await sendEmailRes.json().catch(() => ({}));
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          message: emailError.message || 'Te registramos en la lista, pero no pudimos enviar el correo en este momento.',
+        }),
+        { status: 502, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
 
     return new Response(
       JSON.stringify({
