@@ -107,13 +107,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
-  } catch {
-    return new Response(
-      JSON.stringify({
-        ok: false,
-        message: 'Ocurrió un error inesperado al procesar tu solicitud.',
-      }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
-  }
+  } catch (err) {
+  const detail = err instanceof Error ? err.message : String(err);
+  return new Response(
+    JSON.stringify({ ok: false, message: `Error interno: ${detail}` }),
+    { status: 500, headers: { 'Content-Type': 'application/json' } }
+  );
+}
 };
