@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   try {
     const body = await request.json();
     const email = String(body.email || '').trim().toLowerCase();
@@ -15,9 +15,10 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    const apiKey = import.meta.env.BREVO_API_KEY;
-    const listId = Number(import.meta.env.BREVO_LIST_ID || 3);
-    const senderEmail = import.meta.env.BREVO_SENDER_EMAIL || 'garelikr@gmail.com';
+    const runtimeEnv = (locals as { runtime?: { env?: Record<string, string | undefined> } } | undefined)?.runtime?.env;
+    const apiKey = runtimeEnv?.BREVO_API_KEY || import.meta.env.BREVO_API_KEY;
+    const listId = Number(runtimeEnv?.BREVO_LIST_ID || import.meta.env.BREVO_LIST_ID || 3);
+    const senderEmail = runtimeEnv?.BREVO_SENDER_EMAIL || import.meta.env.BREVO_SENDER_EMAIL || 'garelikr@gmail.com';
 
     if (!apiKey) {
       return new Response(
@@ -26,7 +27,6 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    // 1. Crear o actualizar el contacto y asociarlo a la lista #3
     const createContactRes = await fetch('https://api.brevo.com/v3/contacts', {
       method: 'POST',
       headers: {
@@ -53,7 +53,6 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    // 2. Enviar el correo transaccional directamente en cada solicitud
     const saludo = nombre ? `Hola ${nombre},` : 'Hola,';
     const pdfUrl = 'https://rodrigogarelik.com/downloads/checklist-evaluar-brokers-rodrigo-garelik.pdf';
 
