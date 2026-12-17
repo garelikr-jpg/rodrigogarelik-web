@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-
+import { env } from 'cloudflare:workers';
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
     const email = String(body.email || '').trim().toLowerCase();
@@ -15,10 +15,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    const runtimeEnv = (locals as { runtime?: { env?: Record<string, string | undefined> } } | undefined)?.runtime?.env;
-    const apiKey = runtimeEnv?.BREVO_API_KEY || import.meta.env.BREVO_API_KEY;
-    const listId = Number(runtimeEnv?.BREVO_LIST_ID || import.meta.env.BREVO_LIST_ID || 3);
-    const senderEmail = runtimeEnv?.BREVO_SENDER_EMAIL || import.meta.env.BREVO_SENDER_EMAIL || 'garelikr@gmail.com';
+    const apiKey = env.BREVO_API_KEY || import.meta.env.BREVO_API_KEY;
+    const listId = Number(env.BREVO_LIST_ID || import.meta.env.BREVO_LIST_ID || 3);
+    const senderEmail = env.BREVO_SENDER_EMAIL || import.meta.env.BREVO_SENDER_EMAIL || 'garelikr@gmail.com';
 
     if (!apiKey) {
       return new Response(
