@@ -52,8 +52,9 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    const saludo = nombre ? `Hola ${nombre},` : 'Hola,';
+    const saludoNombre = nombre || 'lector';
     const pdfUrl = 'https://rodrigogarelik.com/downloads/checklist-evaluar-brokers-rodrigo-garelik.pdf';
+    const navyHex = '#0B2A4A'; // Reemplazar por el hex exacto de --color-navy si difiere
 
     const sendEmailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -68,21 +69,20 @@ export const POST: APIRoute = async ({ request }) => {
           email: senderEmail,
         },
         to: [{ email, ...(nombre ? { name: nombre } : {}) }],
-        subject: 'Tu Checklist para evaluar un broker — Rodrigo Garelik',
+        subject: 'Checklist para evaluar un broker — Trading en Latinoamérica',
         htmlContent: `
-          <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.6; max-width: 600px; margin: 0 auto;">
-            <p>${saludo}</p>
-            <p>Gracias por descargar el <strong>Checklist para evaluar un broker</strong> de <em>Trading en Latinoamérica</em>.</p>
-            <p>Podés acceder y descargar el documento en PDF desde el siguiente enlace:</p>
+          <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.65; max-width: 600px; margin: 0 auto;">
+            <p>Hola ${saludoNombre},</p>
+            <p>Aquí tienes el checklist reutilizable vinculado a <em>Trading en Latinoamérica: No caigas en estafas</em>. A diferencia de la sección del capítulo 8 pensada para una revisión puntual, este archivo está preparado para que lo descargues y lo uses cada vez que evalúes una plataforma o repitas la revisión periódica cada tres a seis meses.</p>
+            <p>Puedes abrirlo o descargarlo desde este enlace:</p>
             <p style="margin: 24px 0;">
-              <a href="${pdfUrl}" style="background-color: #111827; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-                Descargar Checklist (PDF)
+              <a href="${pdfUrl}" style="background-color: ${navyHex}; color: #ffffff; border: 1px solid ${navyHex}; padding: 12px 22px; text-decoration: none; font-weight: 600; display: inline-block;">
+                Abrir checklist en PDF
               </a>
             </p>
-            <p style="font-size: 14px; color: #4b5563;">
-              Recordá siempre aplicar una adecuada <strong>gestión del riesgo</strong> antes de operar en cualquier plataforma.
-            </p>
-            <p>Un saludo,<br><strong>Rodrigo Garelik</strong><br><a href="https://rodrigogarelik.com" style="color: #2563eb;">rodrigogarelik.com</a></p>
+            <p>Al utilizarlo, te sugiero revisar bloque por bloque los requisitos críticos que correspondan al producto y al canal, distinguir lo verificado de lo que falta confirmar o no aplica, y contrastar siempre la información con fuentes oficiales y con tu propio criterio antes de tomar una decisión.</p>
+            <p>Si más adelante quieres seguir leyendo o profundizar en estos temas, puedes hacerlo en <a href="https://rodrigogarelik.com" style="color: ${navyHex};">rodrigogarelik.com</a>.</p>
+            <p>Un saludo,<br>Rodrigo Garelik</p>
           </div>
         `,
       }),
@@ -107,10 +107,10 @@ export const POST: APIRoute = async ({ request }) => {
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (err) {
-  const detail = err instanceof Error ? err.message : String(err);
-  return new Response(
-    JSON.stringify({ ok: false, message: `Error interno: ${detail}` }),
-    { status: 500, headers: { 'Content-Type': 'application/json' } }
-  );
-}
+    console.error('Error en /api/suscribir:', err);
+    return new Response(
+      JSON.stringify({ ok: false, message: 'Ocurrió un error inesperado al procesar tu solicitud.' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
 };
