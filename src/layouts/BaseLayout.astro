@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import { LEGAL_TEXTS } from '../data/legal';
 
 interface Props {
   title: string;
@@ -80,9 +81,9 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
     <slot />
   </main>
 
-  <!-- FOOTER GLOBAL CON FRANJA REGULATORIA PERMANENTE -->
-  <footer class="site-footer surface-white">
-    <div class="container">
+  <!-- FOOTER GLOBAL CON AVISO EDUCATIVO ÚNICO -->
+  <footer class="site-footer surface-white" role="contentinfo">
+    <div class="container site-footer__inner">
       {siteMode === 'full' ? (
         <div class="footer-grid">
           <div class="footer-col">
@@ -129,8 +130,12 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
       )}
 
       <div class="regulatory-bar">
-        <p class="caption">
-          Todo el contenido publicado en este sitio tiene fines estrictamente educativos, informativos y de investigación. No constituye asesoramiento financiero personalizado, recomendación de compra o venta de activos ni oferta pública de inversión.
+        <p class="site-footer__disclaimer">
+          Todo el contenido publicado en este sitio tiene fines estrictamente
+          educativos, informativos y de investigación. No constituye asesoramiento
+          financiero personalizado, recomendación de inversión ni oferta pública de
+          activos. No inviertas dinero antes de comprender cómo funciona la gestión
+          del riesgo.
         </p>
         <p class="caption copyright">© 2026 Rodrigo Garelik.</p>
       </div>

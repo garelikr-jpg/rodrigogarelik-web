@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LEGAL_TEXTS } from '../data/legal';
 ---
 
 <BaseLayout
@@ -183,6 +184,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="body-s logic-note">
         Esta herramienta no decide por ti. Proporciona una estructura para evaluar con rigor antes de operar.
       </p>
+
+      <aside class="resource-closure" aria-label="Criterio de uso del recurso">
+        <p>
+          {LEGAL_TEXTS.editorialRiskNote}
+        </p>
+      </aside>
     </div>
   </section>
 </BaseLayout>
